@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- .NET Source Link does not accept SHA-256 git commit ids and stops the build. This tool does not need it. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>
