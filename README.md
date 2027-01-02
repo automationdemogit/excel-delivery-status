@@ -60,17 +60,49 @@ Mock mode knows EasyPost's test codes `EZ1000000001` to `EZ7000000007`. Any othe
 
 Run the automated tests with `dotnet test`.
 
+## Install it on your own computer
+
+You run this yourself. Your Excel files stay on your computer; in live mode, only tracking codes and carrier names are sent to EasyPost. The author has no access to your files or keys.
+
+**1. Get the code.** You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+```
+git clone https://github.com/automationdemogit/excel-delivery-status.git
+cd excel-delivery-status
+dotnet run --project src/DeliveryStatus -- samples/orders.xlsx
+```
+
+Without Git, use **Code → Download ZIP** on GitHub instead.
+
+**2. Run it on your file** (see the columns below):
+
+```
+dotnet run --project src/DeliveryStatus -- "C:\Shop\orders.xlsx"
+```
+
+**3. Optional: make a program for a Windows computer without .NET**
+
+```
+dotnet publish src/DeliveryStatus -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o output/app
+```
+
+Copy `output/app/DeliveryStatus.exe` to a folder on that computer, open a terminal in that folder and run `.\DeliveryStatus.exe orders.xlsx`. Settings are read from a `.env` file in the same folder, and reports go to its `output` folder.
+
+**To update:** `git pull`. **To remove it:** delete the folder.
+
 ## Use your own file
 
 Save it as `.xlsx`. The first sheet needs these column names in its first row, in any order: `Order ID`, `Customer`, `Order date`, `Carrier`, `Tracking code`. Dates are real Excel dates or text like `2026-12-28`. `Carrier` may be empty; EasyPost then tries to recognise it.
 
 ## Connect EasyPost
 
+The EasyPost client is covered by automated tests, but has not been run with a real key yet.
+
 1. Copy `.env.example` to `.env`.
 2. Put your EasyPost **test** API key in `EASYPOST_API_KEY` and set `CARRIER_MODE=live`.
 3. Run the same command again.
 
-This demo refuses production keys, because production lookups cost money. In test mode only the test codes give meaningful answers.
+This demo refuses production keys, because production lookups cost money. In test mode only the test codes give meaningful answers, so **real parcels cannot be looked up with this version**. To use it in a shop, open a production account with EasyPost or your carrier, and have the key check in `Settings.cs` changed, or another carrier added as described below.
 
 ## Add another carrier
 
