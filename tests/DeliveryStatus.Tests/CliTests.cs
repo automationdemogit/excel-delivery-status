@@ -29,6 +29,7 @@ public class CliTests
         // Same orders, same order as in the shop's file
         Assert.Equal(Column(source.Worksheet(1), 1), Column(report.Worksheet("All orders"), 2));
         Assert.Equal(["#2006", "#2010", "#2013", "#2017", "#2019"], Column(report.Worksheet("Needs attention"), 2));
+        Assert.Equal(["Add the tracking code", "Check the tracking code: the carrier does not know it"], Column(report.Worksheet("Needs attention"), 8).TakeLast(2));
 
         var summary = report.Worksheet("Summary");
         double Value(string name) => summary.Column(1).CellsUsed(c => c.GetString() == name).Single().CellRight().GetDouble();

@@ -32,8 +32,8 @@ For the 20 sample orders, the report shows at once that 5 need attention:
 | #2006 | Return to sender | Parcel is coming back: contact the customer |
 | #2010 | Failure | Delivery failed: contact the carrier or the customer |
 | #2013 | Unknown | Carrier has no information: check the tracking code |
-| #2017 | No tracking code | Missing tracking code |
-| #2019 | Lookup failed | Tracking code not found |
+| #2017 | No tracking code | Add the tracking code |
+| #2019 | Lookup failed | Check the tracking code: the carrier does not know it |
 
 When something goes wrong:
 

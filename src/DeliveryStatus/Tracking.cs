@@ -11,15 +11,16 @@ public record TrackedOrder(Order Order, TrackingResult? Result)
         { Status: var status } => Capitalize(status.Replace('_', ' ')),
     };
 
-    // Why the shop owner should look at this order, or null when there is nothing to do.
+    // What the shop owner should do about this order, or null when there is nothing to do.
     public string? Attention => Result switch
     {
-        null => Order.Problems.FirstOrDefault(p => p.Contains("racking code")) ?? "Missing tracking code",
-        { Status: null, Error: var error } => $"Lookup failed: {error}",
+        null => Order.Problems.FirstOrDefault(p => p.StartsWith("Tracking code")) ?? "Add the tracking code",
+        { Status: null, Error: var error } when error?.Contains("not found") == true => "Check the tracking code: the carrier does not know it",
+        { Status: null, Error: var error } => $"Run the tool again or check by hand: {error}",
         { Status: "failure" } => "Delivery failed: contact the carrier or the customer",
         { Status: "return_to_sender" } => "Parcel is coming back: contact the customer",
-        { Status: "cancelled" } => "Shipment was cancelled",
-        { Status: "error" } => "The carrier reported an error",
+        { Status: "cancelled" } => "Shipment was cancelled: ask the carrier why",
+        { Status: "error" } => "The carrier reported an error: contact the carrier",
         { Status: "unknown" } => "Carrier has no information: check the tracking code",
         _ => null,
     };

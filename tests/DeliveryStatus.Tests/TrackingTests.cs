@@ -25,7 +25,7 @@ public class TrackingTests
             _ => new TrackingResult("in_transit"),
         });
         var tracked = await Tracker.TrackAsync([Order(2, "BAD"), Order(3, "CRASH"), Order(4, "OK")], carrier, log);
-        Assert.Equal(["Lookup failed: reason", "Lookup failed: Unexpected InvalidOperationException", null], tracked.Select(t => t.Attention));
+        Assert.Equal(["Run the tool again or check by hand: reason", "Run the tool again or check by hand: Unexpected InvalidOperationException", null], tracked.Select(t => t.Attention));
         Assert.Contains("BAD: reason", log.Lines);
     }
 
